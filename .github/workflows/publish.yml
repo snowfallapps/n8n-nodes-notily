@@ -1,0 +1,42 @@
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Approved package version, matching package.json"
+        required: true
+      commit:
+        description: "Exact approved develop commit SHA"
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check approved release
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          EXPECTED_COMMIT: ${{ inputs.commit }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          node -e "if (require('./package.json').version !== process.env.EXPECTED_VERSION) process.exit(1)"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Publish with provenance
+        env:
+          # Optional, short-lived encrypted bootstrap credential for the first package only.
+          # After the package exists, configure trusted publishing and remove this secret.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public

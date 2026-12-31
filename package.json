@@ -1,0 +1,66 @@
+{
+  "name": "n8n-nodes-notily",
+  "version": "1.0.0",
+  "description": "Send Notily notifications from n8n workflows",
+  "license": "MIT",
+  "homepage": "https://notily.app",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "notily",
+    "notifications",
+    "webhook"
+  ],
+  "author": {
+    "name": "Snowfall Apps",
+    "email": "support@notily.app",
+    "url": "https://notily.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snowfallapps/n8n-nodes-notily.git"
+  },
+  "bugs": {
+    "url": "https://github.com/snowfallapps/n8n-nodes-notily/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/NotilyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Notily/Notily.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.5",
+    "eslint": "9.39.4",
+    "n8n-workflow": "2.50.16",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

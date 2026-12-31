@@ -1,0 +1,53 @@
+{
+  "name": "Send a Notily notification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "068c3836-186d-4f08-964d-24f9ccf43bb6",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "endpoints": "My Phone",
+        "topics": "",
+        "title": "Hello from n8n",
+        "content": "Your workflow is working.",
+        "additionalFields": {}
+      },
+      "id": "c412717a-bd75-4499-a088-ba11a0c8af97",
+      "name": "Send Notily Message",
+      "type": "n8n-nodes-notily.notily",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Notily Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
