@@ -11,7 +11,7 @@ export class NotilyApi implements ICredentialType {
 
 	displayName = 'Notily API';
 
-	icon: Icon = 'file:../nodes/Notily/notily.png';
+	icon: Icon = { light: 'file:../nodes/Notily/notily.svg', dark: 'file:../nodes/Notily/notily.svg' };
 
 	documentationUrl = 'https://notily.app/docs';
 

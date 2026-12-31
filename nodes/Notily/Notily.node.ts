@@ -47,9 +47,11 @@ export class Notily implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Notily',
 		name: 'notily',
-		icon: 'file:notily.png',
+		icon: { light: 'file:notily.svg', dark: 'file:notily.svg' },
 		group: ['output'],
 		version: 1,
+		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
+		usableAsTool: true,
 		description: 'Send notifications with Notily',
 		defaults: { name: 'Notily' },
 		inputs: [NodeConnectionTypes.Main],
@@ -205,7 +207,10 @@ export class Notily implements INodeType {
 				});
 			} catch (error) {
 				if (!this.continueOnFail()) {
-					throw error;
+					throw new NodeOperationError(this.getNode(), error instanceof NodeOperationError ? error.message : 'Could not execute Notily send', {
+						itemIndex,
+						description: error instanceof NodeOperationError ? error.description : undefined,
+					});
 				}
 
 				const message = error instanceof Error ? error.message : 'Notily send failed';
