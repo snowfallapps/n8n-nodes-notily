@@ -209,7 +209,7 @@ export class Notily implements INodeType {
 				if (!this.continueOnFail()) {
 					throw new NodeOperationError(this.getNode(), error instanceof NodeOperationError ? error.message : 'Could not execute Notily send', {
 						itemIndex,
-						description: error instanceof NodeOperationError ? error.description : undefined,
+						description: error instanceof NodeOperationError ? (error.description ?? undefined) : undefined,
 					});
 				}
 
