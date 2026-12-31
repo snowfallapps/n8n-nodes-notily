@@ -39,4 +39,6 @@ jobs:
           # Optional, short-lived encrypted bootstrap credential for the first package only.
           # After the package exists, configure trusted publishing and remove this secret.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
+        # Official n8n CLI uses fixed-version publication in GitHub Actions, runs
+        # lint and build, and enables its prerelease guard and npm provenance.
+        run: npm run release
