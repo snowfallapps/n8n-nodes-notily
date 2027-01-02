@@ -22,6 +22,7 @@ jobs:
         run: |
           mkdir -p "${RUNNER_TEMP}/notily-pack"
           npm pack --ignore-scripts --pack-destination "${RUNNER_TEMP}/notily-pack"
-          tar -tzf "${RUNNER_TEMP}/notily-pack/n8n-nodes-notily-1.0.0.tgz"
+          version="$(node -p 'require("./package.json").version')"
+          tar -tzf "${RUNNER_TEMP}/notily-pack/n8n-nodes-notily-${version}.tgz"
       - name: Real n8n runtime workflow execution
         run: bash test/runtime.sh
