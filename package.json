@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-notily",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Send Notily notifications from n8n workflows",
   "license": "MIT",
   "homepage": "https://notily.app",
