@@ -196,6 +196,16 @@ export class Notily implements INodeType {
 					continue;
 				}
 
+				if (statusCode === 409 && isObject(responseBody) &&
+					(responseBody.code === 'request_in_progress' || responseBody.code === 'send_outcome_unknown')) {
+					throw new NodeOperationError(this.getNode(), responseBody.code === 'request_in_progress'
+						? 'The original Notily send is still in progress'
+						: 'Could not confirm the original Notily send', {
+						description: 'Check the original delivery before sending again. A new idempotency key can duplicate the notification.',
+						itemIndex,
+					});
+				}
+
 				const detail = receiptDetail(responseBody);
 				const message = statusCode === 202
 					? 'Notily returned an unexpected message receipt'

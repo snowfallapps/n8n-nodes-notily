@@ -69,6 +69,19 @@ test('partial delivery is returned unchanged without retry', async () => {
   assert.equal(ctx.requests.length, 1);
 });
 
+test('an unconfirmed send remains distinguishable from rejection', async () => {
+  for (const [code, message] of [
+    ['request_in_progress', /still in progress/],
+    ['send_outcome_unknown', /Could not confirm/],
+  ]) {
+    const ctx = context([item()], () => ({ statusCode: 409, body: { code } }), true);
+    const [[output]] = await new Notily().execute.call(ctx);
+    assert.match(output.json.error, message);
+    assert.equal(output.json.httpStatus, 409);
+    assert.equal(ctx.requests.length, 1);
+  }
+});
+
 test('all failed receipt is a node error, still available if continuing', async () => {
   const receipt = { ...exampleReceipt, status: 'delivery_errors', to: [{ status: 'failed', kind: 'cli', code: 'offline' }] };
   let ctx = context([item()], () => ({ statusCode: 503, body: receipt }));
